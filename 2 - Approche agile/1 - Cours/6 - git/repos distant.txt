@@ -1,0 +1,62 @@
+on va créer un projet "repos distant" sans GitHub/gitlab
+git init --bare projet1ISMO.git
+
+ce projet sera clonée par plusieurs developpeurs de deux façons différentes
+	- clone
+		git  clone projet1ISMO.git dev1ISMO
+		cd dev1ISMO
+		git config user.name "nom developpeur"
+		git config user.email "user@domaine.com"
+		code .
+		ajouter les fichiers
+		git add .
+		git commit -m "message"
+		git push
+
+
+
+	- remote
+
+		mkdir dev3ISMO
+		cd dev3ISMO
+		git init
+		git config user.name "nom developpeur"
+		git config user.email "user@domaine.com"
+		git remote -v
+		git remote add origin ../projetISMO.git
+		git remote -v
+		git pull --set-upstream origin master
+		produire les fichiers
+		git add .
+		git commit -m "message"
+		git push
+
+
+
+
+	-remote avec un projet existant
+
+
+		D:\test git\dev6ISMO>code .
+		D:\test git\dev6ISMO>git init
+		D:\test git\dev6ISMO>git config user.name "dev6"
+		D:\test git\dev6ISMO>git config user.email "dev6@yahoo.fr"
+		D:\test git\dev6ISMO>git remote -v
+		D:\test git\dev6ISMO>git remote add origin ../projetISMO
+		D:\test git\dev6ISMO>git pull --rebase origin master
+		D:\test git\dev6ISMO>git add .
+		D:\test git\dev6ISMO>git commit -m "dev6 init"
+		D:\test git\dev6ISMO>git pull --rebase origin master
+		D:\test git\dev6ISMO>code .
+		D:\test git\dev6ISMO>git add .
+		D:\test git\dev6ISMO>git commit -m "ok"
+		D:\test git\dev6ISMO>git rebase --continue
+		D:\test git\dev6ISMO>git pull --set-upstream origin master
+		D:\test git\dev6ISMO>git push
+
+
+
+
+
+
+après on simuler les différentes interactions entre les développeurs et le projet distant.
