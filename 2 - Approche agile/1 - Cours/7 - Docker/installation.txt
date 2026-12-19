@@ -1,0 +1,10 @@
+wsl --version
+
+wsl --install
+
+wsl --list
+
+https://docs.docker.com/desktop/setup/install/windows-install/
+
+
+ docker run --name db -p 3309:3306 -v d:\mydatas:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql:9.6.0

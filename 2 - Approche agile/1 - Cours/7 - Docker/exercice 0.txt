@@ -1,0 +1,20 @@
+installer wsl
+tester la version de wsl   wsl --version
+installer docker desktop
+tester la version de docker  docker --version
+
+configurer l'environnement MySQL avec la commande docker run ….
+
+verfier et adapter le chemin du volume
+
+tester la connection et la creation de la base de données sous MySQL Workbench
+
+configurer MySQL avec l'interface graphique sans commande
+
+
+configurer MySQL avec docker-compose.yml en utilisant la commande docker compose up
+
+configurer l'environnement de developpement web avec l'exemple fournis par le formateur Nginx php MySQL 8
+
+
+

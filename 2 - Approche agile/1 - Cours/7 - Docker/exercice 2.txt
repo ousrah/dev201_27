@@ -1,0 +1,3 @@
+cherchez comment déployer MySQL 9.6 avec phpMyAdmin
+
+livrez le docker-compose.yml et le dockerfile si necessaire

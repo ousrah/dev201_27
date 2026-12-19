@@ -1,0 +1,2 @@
+1 - déployer le mysql avec dockerfile du dossier 3 "3 - config mysql avec Dcokerfile"
+2 - déployer une petite application php/MySQL avec docker compose et dockerfile du dossier 4  "4 - comfig 2 php mysql nginx"

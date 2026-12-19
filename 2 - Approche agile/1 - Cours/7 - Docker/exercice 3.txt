@@ -1,0 +1,2 @@
+chercher comment déployer sonarcube avec docker.
+préparer un document explicatif de toute la procedure a suivre
