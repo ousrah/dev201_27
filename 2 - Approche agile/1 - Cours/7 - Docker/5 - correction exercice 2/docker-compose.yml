@@ -1,29 +1,25 @@
 services:
- 
-  db:
-    image: mysql:8.0
-    container_name: db
-    restart: unless-stopped
+  mysql:
+    image: mysql:8.4
+    build: .
+    container_name: mysql
     ports:
-      - 3309:3306
-    environment:
-      MYSQL_ROOT_PASSWORD: 123456
-    volumes:
-      - d:\mysqldata:/var/lib/mysql
+      - "127.0.0.1:3309:3306"
     networks:
-      - app-network
+      - ismo_network
+
   phpmyadmin:
-      image: phpmyadmin/phpmyadmin
-      environment:
-        PMA_HOST: db
-      ports:
-          - "8000:80"
-      restart: always
-      volumes:
-          - ./php/local.ini:/usr/local/etc/php/php.ini
-      networks:
-        - app-network    
- 
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      - mysql
+    networks:
+      - ismo_network
+
 networks:
-  app-network:
+  ismo_network:
     driver: bridge
