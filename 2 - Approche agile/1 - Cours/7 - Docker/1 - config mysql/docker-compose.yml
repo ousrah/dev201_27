@@ -1,8 +1,8 @@
 version: "3.7"
 services:
   db:
-    image: mysql:9.6.0
-    container_name: db
+    image: mysql:9
+    container_name: mysql9
     ports:
       - 3309:3306
       - 33090:33060
@@ -11,6 +11,6 @@ services:
       MYSQL_ROOT_PASSWORD: 123456
 
     volumes:
-      - d:\myData202:/var/lib/mysql
-      - d:\mysqlconf:/etc/mysql/conf.d
+      - d:\data201\data:/var/lib/mysql
+  
 

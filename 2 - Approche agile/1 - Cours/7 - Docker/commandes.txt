@@ -1,3 +1,16 @@
+wsl --install
+wsl --version
+wsl --list
+wsl --install -d Ubuntu-24.04
+
+docker run --name mysql9 -p 3309:3306 -p 33090:33060 -v d:\data201\data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=123456 -d mysql:9 
+
+
+docker-compose up
+
+
+
+
 # pour entrer dans un conteneur
 docker exec -it app  bash
 
@@ -13,9 +26,19 @@ docker compose up --build -d
 #pour lancer docker-compose en tant que service
 docker compose up -d
 
+#pour refaire le builde a zero
+docker compose up -d --force-recreate
+
+
 #pour afficher la liste des conteneurs lancés
 docker ps
 
 #pour arreter les conteneur lancés
 docker compose down
+
+
+docker system prune -a --volumes -f
+
+
+
 

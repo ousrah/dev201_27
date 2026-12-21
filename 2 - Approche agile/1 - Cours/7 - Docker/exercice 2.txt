@@ -1,3 +1,8 @@
-cherchez comment déployer MySQL 9.6 avec phpMyAdmin
+cherchez comment déployer MySQL  avec phpMyAdmin
+
+après le deploiement des deux contenaire l'utilisateur doit être capable de se connecter sur le serveur MySQL en utilisant le phpMyAdmin avec l'utilisateur root / 123456
+après connection on doit trouver automatiquement la base de données ismotest crée avec la table stagiaires dedans.
+
+
 
 livrez le docker-compose.yml et le dockerfile si necessaire
