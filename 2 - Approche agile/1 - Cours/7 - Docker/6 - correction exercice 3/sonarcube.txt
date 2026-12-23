@@ -1,33 +1,13 @@
 
-lancer docker compose pour les images sonarqube et postgres
+lancer docker compose pour les images sonarqube et postgres et sonarscanner
 
-installer sonar scanner   :  npm install -g sonarqube-scanner@3.0.1
-creer le projet test1
+créez le projet sur sonnarcube
 
+copiez le token
 
-copier la commande : sonar-scanner -D"sonar.projectKey=test1" -D"sonar.sources=." -D"sonar.host.url=http://127.0.0.1:9091" -D"sonar.login=609d387ac47ea69b6fbd2ba473133da02ed9fa8d"
+adaptez le fichier sonar-project.properties
+lancez la commande suivante avec votre token
 
-sonar-scanner -D"sonar.projectKey=gestionProduits" -D"sonar.sources=." -D"sonar.host.url=http://localhost:9000" -D"sonar.login=sqp_6ed44cb84aac868ff8dcc72bc54aac8a200952bd"
-
-sonar-scanner.bat -D"sonar.projectKey=cnom" -D"sonar.sources=." -D"sonar.host.url=http://localhost:9000" -D"sonar.login=sqp_e73df016406e55e35fdac955c190a000897866d9" -D"sonar.exclusions=sql/**"
-
-
-executez là dans un projet existant
+docker compose run --rm sonar-scanner -Dsonar.login=sqp_bd2c6ad722d357e0a5e890f92ac8cf9c767612ec
 
 
-exclure des dossiers
-
-sonar-scanner -D"sonar.projectKey=test2" -D"sonar.sources=." -D"sonar.host.url=http://127.0.0.1:9091" -D"sonar.login=c7457debc063feb2eb48b3b1cc883c50936f6268" -D"sonar.exclusions=node-modules/**" -D"sonar.exclusions=vendor/**"
-
-pour plus de parametres ajouter le fichier 
-sonar-project.properties
-
-pour lancer l'analyse avec le contenaire sonar-scanner
-docker compose run --rm sonar-scanner `
-  -D"sonar.projectKey=test1" `
-  -D"sonar.sources=." `
-  -D"sonar.host.url=http://sonarqube:9000" `
-  -D"sonar.token=sqp_b0601bd4151b012c139a88e24eae0126b7972dee"
-
-
-regardez votre analyse
