@@ -1,5 +1,11 @@
-Dev backend
-Laravel
+Dev backend 120h
+
+Laravel 13 -> framework php 
+
+100% Programmation
+interdit d'utiliser l'IA
+
+
 généralités
 préparation de l'environnement laravel (php, MySQL, composer)
 creation d'une application laravel
@@ -15,14 +21,19 @@ les cookies
 la sécurité
 l'internationalisation
 le système des fichiers
+gestion des endpoints api
+
 l'impression pdf
 l'importation exportation excel
-reverb/firebase
 la journalisation
 soft delete
-gestion des endpoints api
 les tests unitaires
-déploiement en production
+déploiement en production CI/CD
+reverb/firebase
+
+
+CMS (Content Management System - Wordpress)
+thèmes de recherche et exposés
 
 
 
