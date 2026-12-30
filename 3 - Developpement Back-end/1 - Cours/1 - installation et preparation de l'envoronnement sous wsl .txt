@@ -110,7 +110,7 @@ ctrl+o #pour enregistrer
 ctrol+x #pour fermer nano
 
 #redemarrer MySQL
-sudo systemctl restart MySQL
+sudo systemctl restart mysql
 
 #s'assurer que MySQL fonctionne bien
 sudo systemctl status MySQL
@@ -141,3 +141,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 
 adaptez l'adresse ip selon celle de votre wsl et modifier le mot de passe si vous l'avez précisé
+
+pour créer la base de données si elle echoue lors de la première installatoin
+
+php artisan migrate 
