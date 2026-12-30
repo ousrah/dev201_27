@@ -1,0 +1,37 @@
+#créer un nouveau repository sur git hub
+en cliquant sur home/new
+
+
+#tester la presence de git sous wsl avec
+git --version
+
+#creation de la clé ssh sous wsl
+ssh-keygen -t ed25519 -C "ton_email@example.com"
+
+
+#copier le contenu du fichier créer dans le dossier
+.ssh
+id_ed25519.pub
+
+
+dans GitHub aller sur settings qui s'affiche en cliquant sur votre photo
+
+aller sur l'option ssh a GPG keys dans le menu principal des settings
+
+et ajoutez  le contenu de votre fichier id_ed25519.pub que vous pouvez afficher avec la commande cat id_ed25519.pub sous le dossier .ssh dans le wsl
+
+
+enregistrez votre clé sur GitHub.
+
+
+revenez a votre dossier home du wsl avec la commande
+cd ~
+
+et clonez votre repository vide
+
+ git clone git@github.com:ousrah/project20126.git
+
+rependez par yes à la question qui sera posée par la suite
+
+
+

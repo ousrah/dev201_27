@@ -1,0 +1,143 @@
+pour utiliser laravel on a besoin de 
+
+php 8.3 et plus
+
+php --version
+
+
+composer dernière version
+composer --version
+composer self-update
+
+
+nodejs 25 + npm
+MySQL 8 et plus
+vscode sans ia
+
+
+----------------------------------------------------
+
+
+installation de ubuntu24 sous wsl
+wsl --install -d Ubuntu-24.04
+wsl -l -v
+
+affichage de la liste des sous système installé sous wsl
+
+wsl --list --verbose
+
+# changement de la version en cours de linux sous wsl
+wsl --set-default Ubuntu-24.04
+
+
+# entrer dans wsl
+
+# pour savoir quelle version de linux vous utilisez
+
+lsb_release -a
+
+
+sudo apt update && sudo apt upgrade -y
+
+sudo apt install -y software-properties-common curl ca-certificates gnupg2 git unzip
+
+
+# installation de php8.4
+sudo add-apt-repository ppa:ondrej/php -y
+
+sudo apt update
+
+sudo apt install -y php8.4 php8.4-cli php8.4-common php8.4-dev php8.4-mysql php8.4-mbstring php8.4-xml php8.4-zip php8.4-bcmath php8.4-intl php8.4-curl php8.4-gd php8.4-soap php8.4-readline php8.4-opcache
+
+php --version
+
+#installation de nodejs 25 (dernière version) avec npm
+curl -fsSL https://deb.nodesource.com/setup_current.x | sudo -E bash -
+
+sudo apt install -y nodejs
+
+node --version
+
+npm --version
+
+
+#installation de composer
+curl -sS https://getcomposer.org/installer | php
+
+#mise a jour de composer
+composer self-update
+
+composer --version
+
+
+#installation de MySQL 
+sudo apt install -y mysql-server
+
+
+
+#pour exraire l'adresse ip de mon wsl je tappe
+
+hostname -I | awk '{print $1}'
+
+#cela doit afficher une adresse comme 172.23.199.171
+
+#pour créer l'utilisateur root avec mot de passe avec accès a partir de n'import quel pc
+
+sudo mysql
+
+-- On crée l'utilisateur root pour tous les hôtes (%) s'il n'existe pas
+-- Et on définit un mot de passe vide avec la méthode d'authentification native
+CREATE USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
+
+-- On donne tous les droits à cet utilisateur
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+
+-- On s'assure que le root local est aussi avec mot de passe
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '123456';
+
+FLUSH PRIVILEGES;
+EXIT;
+
+pour tester tapez
+ sudo mysql -u root -p
+
+#ouvrir le serveur wsl pour l'exterieur sur mysql
+sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
+
+bind-address            = 0.0.0.0
+
+ctrl+o #pour enregistrer
+ctrol+x #pour fermer nano
+
+#redemarrer MySQL
+sudo systemctl restart MySQL
+
+#s'assurer que MySQL fonctionne bien
+sudo systemctl status MySQL
+
+#installation de laravel
+
+
+sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
+bind-address            = 0.0.0.0
+ctrl+o
+ctrl+x
+
+
+
+sudo service mysql restart
+
+
+composer global require laravel/installer
+laravel new mon-projet-commercial
+
+
+reconfigurer .env en 
+DB_CONNECTION=mysql
+DB_HOST=172.23.199.171
+DB_PORT=3306
+DB_DATABASE=mon_projet_commercial
+DB_USERNAME=root
+DB_PASSWORD=
+
+adaptez l'adresse ip selon celle de votre wsl et modifier le mot de passe si vous l'avez précisé

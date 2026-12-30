@@ -1,0 +1,30 @@
+Dev backend
+Laravel
+généralités
+préparation de l'environnement laravel (php, MySQL, composer)
+creation d'une application laravel
+le modèle MVC
+les routes
+la migration, les factories, les seeders
+le moteur blade
+le ORM eloquent
+les cruds
+ajax/axios
+le mailing
+les cookies
+la sécurité
+l'internationalisation
+le système des fichiers
+l'impression pdf
+l'importation exportation excel
+reverb/firebase
+la journalisation
+soft delete
+gestion des endpoints api
+les tests unitaires
+déploiement en production
+
+
+
+
+
